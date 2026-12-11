@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 60% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 14% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 9% 44%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 34%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 90% 45%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 70% 48%;
+    --danger-foreground: 0 0% 100%;
+    --info: 213 70% 48%;
+    --info-foreground: 0 0% 100%;
+    --border: 220 13% 90%;
+    --input: 220 13% 86%;
+    --ring: 221 60% 42%;
+    --radius: 0.6rem;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --series-4: #f2a600;
+    --series-5: #ee7fac;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+    --series-8: #ec4647;
+  }
+  .dark {
+    --background: 224 24% 8%;
+    --foreground: 210 30% 94%;
+    --card: 224 22% 11%;
+    --card-foreground: 210 30% 94%;
+    --popover: 224 22% 12%;
+    --popover-foreground: 210 30% 94%;
+    --primary: 217 80% 64%;
+    --primary-foreground: 224 40% 10%;
+    --secondary: 223 17% 18%;
+    --secondary-foreground: 210 30% 94%;
+    --muted: 223 17% 16%;
+    --muted-foreground: 218 12% 64%;
+    --accent: 223 17% 19%;
+    --accent-foreground: 210 30% 94%;
+    --destructive: 0 65% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 50% 48%;
+    --success-foreground: 152 60% 8%;
+    --warning: 32 90% 58%;
+    --warning-foreground: 30 60% 8%;
+    --danger: 0 72% 62%;
+    --danger-foreground: 0 0% 100%;
+    --info: 213 80% 64%;
+    --info-foreground: 213 60% 10%;
+    --border: 223 17% 20%;
+    --input: 223 17% 24%;
+    --ring: 217 80% 64%;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "tnum" 0;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
+
+.rdp-root {
+  --rdp-accent-color: hsl(var(--primary));
+  --rdp-accent-background-color: hsl(var(--primary) / 0.12);
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-width: 34px;
+  --rdp-nav-height: 2.25rem;
+  font-size: 0.875rem;
+}
+.rdp-dropdown {
+  background: hsl(var(--popover));
+}
