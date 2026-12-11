@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Ghar Hisab — Firestore security rules.
+// Only the email addresses listed below can read or change your records.
+// ✏️ Replace the example with your own email (keep the quotes). For a family member,
+//    add their email too, e.g. ['you@gmail.com', 'spouse@gmail.com'].
+//    Create their login in Authentication → Users first, then add the email here.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email.lower() in ['you@example.com'];
+    }
+
+    match /projects/{projectId} {
+      allow read, write: if allowed();
+      match /{document=**} {
+        allow read, write: if allowed();
+      }
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
